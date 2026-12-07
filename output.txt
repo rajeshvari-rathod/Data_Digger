@@ -1,0 +1,300 @@
+Enter password: *****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 16
+Server version: 26.10.0 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> CREATE DATABASE Data_Digger;
+Query OK, 1 row affected (0.067 sec)
+
+mysql>
+mysql> USE Data_Digger;
+Database changed
+mysql>
+mysql> CREATE TABLE CUSTOMERS(
+    ->     C_ID INTEGER AUTO_INCREMENT PRIMARY KEY,
+    ->     NAME VARCHAR(20) NOT NULL,
+    ->     EMAIL VARCHAR(50) NOT NULL,
+    ->     ADDRESS VARCHAR(100)  NOT NULL
+    ->     );
+Query OK, 0 rows affected (0.138 sec)
+
+mysql>
+mysql> INSERT INTO CUSTOMERS (C_ID, NAME, EMAIL, ADDRESS)
+    -> VALUES
+    -> (1, "Siya","siya@gmail.com","rajkot"),
+    -> (2, "Rajeshvari","rajeshvari@gmail.com","jamnagar"),
+    -> (3, "Gautam","gautam@gmail.com","mumbai"),
+    -> (4, "Mannya","mannya@gmail.com","morkanda"),
+    -> (5, "alpa","alpa@gmail.com","navanagna"),
+    -> (6, "Alice", "alice@gmail.com","kolkata");
+Query OK, 6 rows affected (0.038 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>
+mysql> SELECT * FROM CUSTOMERS;
++------+------------+----------------------+-----------+
+| C_ID | NAME       | EMAIL                | ADDRESS   |
++------+------------+----------------------+-----------+
+|    1 | Siya       | siya@gmail.com       | rajkot    |
+|    2 | Rajeshvari | rajeshvari@gmail.com | jamnagar  |
+|    3 | Gautam     | gautam@gmail.com     | mumbai    |
+|    4 | Mannya     | mannya@gmail.com     | morkanda  |
+|    5 | alpa       | alpa@gmail.com       | navanagna |
+|    6 | Alice      | alice@gmail.com      | kolkata   |
++------+------------+----------------------+-----------+
+6 rows in set (0.002 sec)
+
+mysql>
+mysql> UPDATE CUSTOMERS SET ADDRESS = "surat" where C_ID = 1;
+Query OK, 1 row affected (0.025 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+mysql> DELETE FROM CUSTOMERS WHERE C_ID = 1;
+Query OK, 1 row affected (0.022 sec)
+
+mysql>
+mysql> SELECT * FROM CUSTOMERS WHERE NAME = "Alice";
++------+-------+-----------------+---------+
+| C_ID | NAME  | EMAIL           | ADDRESS |
++------+-------+-----------------+---------+
+|    6 | Alice | alice@gmail.com | kolkata |
++------+-------+-----------------+---------+
+1 row in set (0.004 sec)
+
+mysql> CREATE TABLE ORDERS(
+    ->     O_ID INTEGER AUTO_INCREMENT PRIMARY KEY,
+    ->     C_ID INTEGER,
+    ->     ORDER_DATE  Date NOT NULL,
+    ->     TOTAL_AMOUNT INTEGER NOT NULL,
+    ->     FOREIGN KEY (C_ID) REFERENCES CUSTOMERS(C_ID)
+    ->     );
+Query OK, 0 rows affected (0.244 sec)
+
+mysql>
+mysql> INSERT INTO ORDERS(O_ID,C_ID,ORDER_DATE,TOTAL_AMOUNT)
+    -> VALUES
+    -> (101,2,"2026-11-16",60000),
+    -> (102,3,"2026-11-20",45000),
+    -> (103,4,"2026-11-23",50000),
+    -> (104,5,"2026-11-25",75000),
+    -> (105,6,"2026-11-10",90000);
+Query OK, 5 rows affected (0.031 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM ORDERS;
++------+------+------------+--------------+
+| O_ID | C_ID | ORDER_DATE | TOTAL_AMOUNT |
++------+------+------------+--------------+
+|  101 |    2 | 2026-11-16 |        60000 |
+|  102 |    3 | 2026-11-20 |        45000 |
+|  103 |    4 | 2026-11-23 |        50000 |
+|  104 |    5 | 2026-11-25 |        75000 |
+|  105 |    6 | 2026-11-10 |        90000 |
++------+------+------------+--------------+
+5 rows in set (0.002 sec)
+
+mysql>
+mysql> UPDATE ORDERS SET TOTAL_AMOUNT = 60000 WHERE O_ID = 2;
+Query OK, 0 rows affected (0.002 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+mysql>
+mysql> DELETE FROM ORDERS WHERE O_ID = 103;
+Query OK, 1 row affected (0.022 sec)
+
+mysql>
+mysql> SELECT * FROM ORDERS WHERE ORDER_DATE BETWEEN "2026-11-1" AND "2026-11-30";
++------+------+------------+--------------+
+| O_ID | C_ID | ORDER_DATE | TOTAL_AMOUNT |
++------+------+------------+--------------+
+|  101 |    2 | 2026-11-16 |        60000 |
+|  102 |    3 | 2026-11-20 |        45000 |
+|  104 |    5 | 2026-11-25 |        75000 |
+|  105 |    6 | 2026-11-10 |        90000 |
++------+------+------------+--------------+
+4 rows in set (0.002 sec)
+
+mysql>
+mysql> SELECT MAX(TOTAL_AMOUNT)AS MAXIMUM_AMOUNT FROM ORDERS;
++----------------+
+| MAXIMUM_AMOUNT |
++----------------+
+|          90000 |
++----------------+
+1 row in set (0.001 sec)
+
+mysql> SELECT MIN(TOTAL_AMOUNT)AS MINIMUM_AMOUNT FROM ORDERS;
++----------------+
+| MINIMUM_AMOUNT |
++----------------+
+|          45000 |
++----------------+
+1 row in set (0.001 sec)
+
+mysql> SELECT AVG(TOTAL_AMOUNT)AS AVERAGE_AMOUNT FROM ORDERS;
++----------------+
+| AVERAGE_AMOUNT |
++----------------+
+|     67500.0000 |
++----------------+
+1 row in set (0.004 sec)
+
+mysql>  CREATE TABLE PRODUCTS(
+    ->     P_ID INTEGER AUTO_INCREMENT PRIMARY KEY,
+    ->     P_NAME VARCHAR(20) NOT NULL,
+    ->     PRICE INTEGER NOT NULL,
+    ->     STOCK INTEGER NOT NULL
+    ->     );
+Query OK, 0 rows affected (0.146 sec)
+
+mysql>
+mysql>     INSERT INTO PRODUCTS(P_ID,P_NAME,PRICE,STOCK)
+    ->     VALUES(201,"RING",500,10),
+    ->     (202,"NEKLESH",1000,5),
+    ->     (203,"WATCH",2500,6),
+    ->     (204,"PAYAL",1200,0),
+    ->     (205,"EARRINGS",700,2);
+Query OK, 5 rows affected (0.038 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql>     SELECT * FROM PRODUCTS;
++------+----------+-------+-------+
+| P_ID | P_NAME   | PRICE | STOCK |
++------+----------+-------+-------+
+|  201 | RING     |   500 |    10 |
+|  202 | NEKLESH  |  1000 |     5 |
+|  203 | WATCH    |  2500 |     6 |
+|  204 | PAYAL    |  1200 |     0 |
+|  205 | EARRINGS |   700 |     2 |
++------+----------+-------+-------+
+5 rows in set (0.002 sec)
+
+mysql>
+mysql>     SELECT * FROM PRODUCTS ORDER BY PRICE DESC;
++------+----------+-------+-------+
+| P_ID | P_NAME   | PRICE | STOCK |
++------+----------+-------+-------+
+|  203 | WATCH    |  2500 |     6 |
+|  204 | PAYAL    |  1200 |     0 |
+|  202 | NEKLESH  |  1000 |     5 |
+|  205 | EARRINGS |   700 |     2 |
+|  201 | RING     |   500 |    10 |
++------+----------+-------+-------+
+5 rows in set (0.002 sec)
+
+mysql>
+    ->     UPDATE PRODUCTS SET PRICE = "1500" WHERE P_ID = 204;
+Query OK, 1 row affected (0.021 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql>
+    ->     DELETE FROM PRODUCTS WHERE STOCK = 0;
+Query OK, 1 row affected (0.023 sec)
+
+mysql>
+mysql>     SELECT * FROM PRODUCTS WHERE PRICE BETWEEN 500 AND 2000;
++------+----------+-------+-------+
+| P_ID | P_NAME   | PRICE | STOCK |
++------+----------+-------+-------+
+|  201 | RING     |   500 |    10 |
+|  202 | NEKLESH  |  1000 |     5 |
+|  205 | EARRINGS |   700 |     2 |
++------+----------+-------+-------+
+3 rows in set (0.001 sec)
+
+mysql>
+mysql>     SELECT P_NAME,MAX(PRICE) AS MAXIMUM_PRICE FROM PRODUCTS GROUP BY P_NAME;
++----------+---------------+
+| P_NAME   | MAXIMUM_PRICE |
++----------+---------------+
+| RING     |           500 |
+| NEKLESH  |          1000 |
+| WATCH    |          2500 |
+| EARRINGS |           700 |
++----------+---------------+
+4 rows in set (0.002 sec)
+
+mysql>
+mysql>     SELECT P_NAME,MIN(PRICE) AS MINIMUM_PRICE FROM PRODUCTS GROUP BY P_NAME;
++----------+---------------+
+| P_NAME   | MINIMUM_PRICE |
++----------+---------------+
+| RING     |           500 |
+| NEKLESH  |          1000 |
+| WATCH    |          2500 |
+| EARRINGS |           700 |
++----------+---------------+
+4 rows in set (0.004 sec)
+
+mysql> CREATE TABLE ORDER_DETAILS(
+    ->     Od_ID INTEGER AUTO_INCREMENT PRIMARY KEY,
+    ->     O_ID INTEGER,
+    ->     P_ID INTEGER,
+    ->     QUANTITY INTEGER NOT NULL,
+    ->     SUB_TOTAL INTEGER NOT NULL
+    ->     );
+Query OK, 0 rows affected (0.150 sec)
+
+mysql>
+mysql> INSERT INTO ORDER_DETAILS(Od_ID,O_ID,P_ID,QUANTITY,SUB_TOTAL)
+    -> VALUES(301,101,201,1,10000),
+    -> (302,102,202,2,5000),
+    -> (303,104,203,3,60000),
+    -> (304,105,205,4,80000);
+Query OK, 4 rows affected (0.028 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql>
+mysql> SELECT * FROM ORDER_DETAILS;
++-------+------+------+----------+-----------+
+| Od_ID | O_ID | P_ID | QUANTITY | SUB_TOTAL |
++-------+------+------+----------+-----------+
+|   301 |  101 |  201 |        1 |     10000 |
+|   302 |  102 |  202 |        2 |      5000 |
+|   303 |  104 |  203 |        3 |     60000 |
+|   304 |  105 |  205 |        4 |     80000 |
++-------+------+------+----------+-----------+
+4 rows in set (0.002 sec)
+
+mysql>
+mysql> SELECT SUM(SUB_TOTAL) AS TOTAL_REVENUE FROM ORDER_DETAILS;
++---------------+
+| TOTAL_REVENUE |
++---------------+
+|        155000 |
++---------------+
+1 row in set (0.001 sec)
+
+mysql>
+mysql> SELECT P_ID,MAX(SUB_TOTAL) AS TOP3 FROM ORDER_DETAILS GROUP BY P_ID HAVING MAX(SUB_TOTAL) LIMIT 3;
++------+-------+
+| P_ID | TOP3  |
++------+-------+
+|  201 | 10000 |
+|  202 |  5000 |
+|  203 | 60000 |
++------+-------+
+3 rows in set (0.006 sec)
+
+mysql>
+
+mysql> SELECT P_ID,COUNT(*) AS QUANTITY FROM ORDER_DETAILS WHERE P_ID = 203;
++------+----------+
+| P_ID | QUANTITY |
++------+----------+
+|  203 |        1 |
++------+----------+
+1 row in set (0.00 sec)
+mysql>
