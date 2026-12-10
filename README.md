@@ -206,11 +206,4 @@ Data_Digger/
 - Practice SQL queries using real-world examples.
 
 ## 👨‍💻 Author
-
-**Data_Digger Project**
-
-A beginner-level SQL database project created for learning and practicing MySQL concepts.
-
-## 📄 License
-
-This project is open for educational and learning purposes.
+Rajeshvari Rathod
